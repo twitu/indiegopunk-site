@@ -26,7 +26,8 @@ Use port 8765: the interest form backend only accepts requests from the live dom
 ## Layout
 
 ```
-index.html                 home page (episodes list is the EPISODES array near the bottom)
+index.html                 home page; loads episodes.json in the browser
+episodes.json              episode list, newest first; new YouTube videos are added automatically
 calendars/
   index.html               calendar page; loads jams.json in the browser
   jams.json                the jam data, the one source of truth
@@ -43,8 +44,9 @@ bin/
   blog.py                  validate and build the blog
   new-post                 start a new blog post from a template
   test_blog.py             self-check for blog.py
+  episodes.py              add new long-form YouTube videos to episodes.json
 infra/                     AWS CDK: interest form backend and public asset bucket
-.github/workflows/         CI for jams and blog
+.github/workflows/         CI for jams, blog and episodes
 sitemap.xml, robots.txt    SEO; sitemap.xml is generated
 ```
 
@@ -130,6 +132,13 @@ Two ways to improve it, if posting becomes frequent:
 
 - **Deploy with GitHub Actions (preferred).** Switch Settings > Pages > Source to "GitHub Actions" and add a workflow that runs `python3 bin/blog.py build` on every push to `main` and publishes the result. Generated blog HTML would no longer be committed: a post becomes one `.md` file plus images. Changing the Pages source needs admin access on the repo.
 - **Build on the pull request.** Change `blog.yml` to build and commit the generated pages back to the PR branch. No settings change needed, but a bot pushes to your branch, so pull before committing again.
+
+## Episodes
+
+`episodes.json` lists the episodes on the home page, newest first. Every 3 hours, `.github/workflows/episodes.yml` runs `bin/episodes.py sync`. It reads the channel's long-form uploads feed (Shorts and live streams are left out) and adds any new video to the top as the next episode number, with the YouTube title and the first paragraph of the description. It commits the change to `main`. To run it now: Actions > episodes > Run workflow.
+
+- Edit a title or blurb in `episodes.json` by hand and it stays; sync never changes existing entries.
+- Removing an entry does not stick while that video is still in the feed (its latest 15 videos); sync adds it back.
 
 ## Game jam calendar
 
