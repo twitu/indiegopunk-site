@@ -122,6 +122,10 @@ def sitemap():
     if (blog / "index.html").exists():
         urls.append(("https://indiegopunk.com/blog/", "weekly", "0.8"))
         urls += [(f"https://indiegopunk.com/blog/{p.parent.name}/", "monthly", "0.7") for p in sorted(blog.glob("*/index.html"))]
+    epdir = ROOT.parent / "episodes"
+    if (epdir / "index.html").exists():
+        urls.append(("https://indiegopunk.com/episodes/", "weekly", "0.9"))
+        urls += [(f"https://indiegopunk.com/episodes/{p.parent.name}/", "monthly", "0.8") for p in sorted(epdir.glob("*/index.html"))]
     body = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in urls)
     (ROOT.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n")
 

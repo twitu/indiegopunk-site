@@ -5,6 +5,7 @@ The website for [indiegopunk.com](https://indiegopunk.com), the punkest indie ga
 - `/` home page: episodes, the "want your studio on the show?" form, links out.
 - `/calendars/` game jam calendar: list and month views, filters, `.ics` feed.
 - `/blog/` blog: posts written in Markdown.
+- `/episodes/` one page for each episode, built from `episodes.json` by `bin/episode_pages.py build` (needs `pip install markdown`). The `episodes` workflow runs it after each sync. Add `summary`, `chapters`, `links` and `date` to an episode in `episodes.json` by hand for a richer page.
 
 Everything is plain HTML, CSS and JavaScript. There is no framework and no bundler. Small Python scripts generate the parts that come from data (jams and blog posts).
 

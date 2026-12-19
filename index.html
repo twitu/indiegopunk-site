@@ -114,6 +114,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .ep iframe { width: 100%; height: 100%; border: 0; display: block; }
 .ep .meta { padding: 14px 16px 16px; display: grid; gap: 6px; }
 .ep .no { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--pink); }
+.ep h3 a { color: inherit; text-decoration: none; }
+.ep h3 a:hover { color: var(--yellow); }
+.all-eps { margin: 18px 0 0; }
+.all-eps a { color: var(--yellow); }
 .ep h3 { margin: 0; font: 400 20px / 1.15 var(--display); text-transform: uppercase; }
 .ep p { font-size: 14px; }
 
@@ -169,6 +173,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   <section class="eps" aria-labelledby="eps-h">
     <h2 id="eps-h">Episodes</h2>
     <div id="eps"></div>
+    <p class="all-eps"><a href="/episodes/">All episodes, with chapters and links</a></p>
   </section>
 
 
@@ -207,7 +212,8 @@ fetch('episodes.json').then(function (r) { return r.json(); }).then(function (ep
   eps.forEach(function (e) {
     var a = el('article', { class: 'ep' }), screen = el('div', { class: 'screen' }), meta = el('div', { class: 'meta' });
     screen.appendChild(el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + e.id, title: e.title, loading: 'lazy', allow: 'accelerometer; encrypted-media; picture-in-picture', allowfullscreen: '' }));
-    meta.append(el('span', { class: 'no' }, e.no), el('h3', {}, e.title), el('p', {}, e.text));
+    var h = el('h3', {}), l = el('a', { href: e.slug ? '/episodes/' + e.slug + '/' : '#' }, e.title); h.appendChild(l);
+    meta.append(el('span', { class: 'no' }, e.no), h, el('p', {}, e.text));
     a.append(screen, meta);
     host.appendChild(a);
   });

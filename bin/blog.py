@@ -191,7 +191,7 @@ def page(title, desc, url, og_type, ld, content):
   </a>
 {content}
 </main>
-<footer><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/calendars/">Game Jams</a> &middot; &copy; Indie Go Punk</footer>
+<footer><a href="/">Home</a> &middot; <a href="/episodes/">Episodes</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/calendars/">Game Jams</a> &middot; &copy; Indie Go Punk</footer>
 </body>
 </html>
 """

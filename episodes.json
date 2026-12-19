@@ -3,30 +3,93 @@
     "no": "Episode 5",
     "id": "tS3fMqFbgq4",
     "title": "Your Game Will Probably Fail (and What to Do About It)",
-    "text": "Nic of the indie publisher Pixel Doors and Volker, who makes Quest for the Golden Nail, on why most games fail to recoup, how to redefine success, and what to do when someone copies your game."
+    "text": "Nic of the indie publisher Pixel Doors and Volker, who makes Quest for the Golden Nail, on why most games fail to recoup, how to redefine success, and what to do when someone copies your game.",
+    "date": "2026-12-19",
+    "summary": [
+      "Nic runs Pixel Doors, an indie publisher where the developer gets paid fast. Volker is making Quest for the Golden Nail, with support from Pixel Doors.",
+      "This is part 1 of our chat with Nic and Volker. We talk about how game publishing works: what recoup really means, why most games fail, how to redefine success, how Quest for the Golden Nail started, what playtesters changed, and what to do when someone copies your game.",
+      "Part 2, on how to pitch a publisher, is coming soon."
+    ],
+    "chapters": [
+      [
+        "00:00",
+        "Highlights"
+      ],
+      [
+        "00:16",
+        "Who gets paid first?"
+      ],
+      [
+        "05:03",
+        "How did this chat happen?"
+      ],
+      [
+        "06:16",
+        "Why start a different publisher?"
+      ],
+      [
+        "09:35",
+        "Will your game probably fail?"
+      ],
+      [
+        "14:23",
+        "Does toxic positivity sink games?"
+      ],
+      [
+        "18:13",
+        "How did the Golden Nail start?"
+      ],
+      [
+        "25:26",
+        "What did playtesters change?"
+      ],
+      [
+        "30:23",
+        "What if someone copies your game?"
+      ]
+    ],
+    "links": [
+      [
+        "Pixel Doors",
+        "https://www.pixeldoors.com/"
+      ],
+      [
+        "Powered by Pixels",
+        "https://www.poweredbypixels.com/"
+      ],
+      [
+        "Quest for the Golden Nail on Steam",
+        "https://store.steampowered.com/app/5233720/"
+      ]
+    ],
+    "slug": "your-game-will-probably-fail-and-what-to-do-about-it"
   },
   {
     "no": "Episode 4",
     "id": "h4rbFcCvrFg",
     "title": "I Quit Coding to Become a Concept Artist",
-    "text": "Harshini is a freelance concept artist. She went from animation to concept art, and today she draws for lottery games."
+    "text": "Harshini is a freelance concept artist. She went from animation to concept art, and today she draws for lottery games.",
+    "slug": "i-quit-coding-to-become-a-concept-artist"
   },
   {
     "no": "Episode 3",
     "title": "Fling to the Finish",
     "text": "The lead programmer of Fling to the Finish on how a student project sold 600,000 copies, and why multiplayer is hell.",
-    "id": "NtIOZ29JZPA"
+    "id": "NtIOZ29JZPA",
+    "slug": "fling-to-the-finish"
   },
   {
     "no": "Episode 2",
     "title": "Spook-A-Boo",
     "text": "A conversation with Wala Interactive about making Spook-A-Boo.",
-    "id": "LToQ5KFiVNQ"
+    "id": "LToQ5KFiVNQ",
+    "slug": "spook-a-boo"
   },
   {
     "no": "Episode 1",
     "title": "Team Quasar on Third Law",
     "text": "The founder of Team Quasar talks about Third Law, a 2D action platformer where you shoot to move.",
-    "id": "SNbzYsUCjBk"
+    "id": "SNbzYsUCjBk",
+    "slug": "team-quasar-on-third-law"
   }
 ]
