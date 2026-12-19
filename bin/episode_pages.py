@@ -64,9 +64,10 @@ def episode_page(e):
     if e.get("date"):
         vid["uploadDate"] = e["date"]
     ld = {"@context": "https://schema.org", "@type": "PodcastEpisode", "name": e["title"], "description": e["text"], "url": url,
-          "episodeNumber": int(num), "partOfSeries": {"@type": "PodcastSeries", "name": "Indie Go Punk", "url": f"{SITE}/"}, "associatedMedia": vid}
-    if e.get("date"):
+          "episodeNumber": int(num), "partOfSeries": {"@type": "PodcastSeries", "name": "Indie Go Punk", "url": f"{SITE}/"}}
+    if e.get("date"):   # Google needs uploadDate for a VideoObject, so no date means no video markup
         ld["datePublished"] = e["date"]
+        ld["associatedMedia"] = vid
     body = f'  <article class="prose">\n    <span class="by">Episode {x(num)}</span>\n    <h1>{x(e["title"])}</h1>\n    <p class="lede">{x(e["text"])}</p>\n'
     body += (f'    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{e["id"]}" title="{x(e["title"])}" loading="lazy" '
              'allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>\n')
